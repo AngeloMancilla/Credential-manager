@@ -1,10 +1,11 @@
 package com.credentialmanager.credential_manager.controllers;
 
 import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.bind.annotation.RequestBody;
+import jakarta.validation.Valid;
 import org.springframework.web.bind.annotation.RestController;
 
-import com.credentialmanager.credential_manager.models.CredentialStatus;
+import com.credentialmanager.credential_manager.dto.request.StatusUpdateRequestDTO;
 import com.credentialmanager.credential_manager.services.AdminService;
 
 import jakarta.validation.constraints.NotNull;
@@ -29,18 +30,17 @@ public class AdminController {
     private final AdminService adminService;
 
     @PutMapping("/credentials/{id}/status")
-    public ResponseEntity<Map<String, Object>> updateCredentialStatus(@NotNull @PathVariable Long id,
-            @NotNull @RequestParam CredentialStatus status) {
+    public ResponseEntity<Map<String, Object>> updateCredentialStatus(
+            @NotNull @PathVariable Long id,
+            @Valid @RequestBody StatusUpdateRequestDTO request) {
 
-        Long idUpdated = adminService.updateCredentialStatus(id, status);
+        Long idUpdated = adminService.updateCredentialStatus(id, request.status);
 
         Map<String, Object> response = new HashMap<>();
-
         response.put("message", "Updated successfully");
         response.put("Credential ID", idUpdated);
 
         return ResponseEntity.status(HttpStatus.OK).body(response);
-
     }
 
 }
