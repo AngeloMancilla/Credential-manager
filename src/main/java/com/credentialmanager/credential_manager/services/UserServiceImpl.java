@@ -6,6 +6,7 @@ import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
 import com.credentialmanager.credential_manager.exception.BusinessException;
+import com.credentialmanager.credential_manager.exception.InvalidCredentialException;
 import com.credentialmanager.credential_manager.models.User;
 import com.credentialmanager.credential_manager.repository.UserRepository;
 
@@ -51,10 +52,10 @@ public class UserServiceImpl implements UserService {
     @Override
     public User authenticateUser(String email, String password) {
         User user = userRepository.findByEmail(email)
-                .orElseThrow(() -> new BusinessException("Invalid credentials"));
+                .orElseThrow(() -> new InvalidCredentialException("Invalid credentials"));
 
         if (!passwordEncoder.matches(password, user.getPasswordHash())) {
-            throw new BusinessException("Invalid credentials");
+            throw new InvalidCredentialException("Invalid credentials");
         }
 
         return user;

@@ -7,6 +7,18 @@ Dockerized for easy deployment.
 
 ---
 
+
+## Environment Variables
+
+Before running the application, you must define the following environment variable in a `.env` file in the project root:
+
+#### Example
+```
+JWT_SECRET=351aaec7b3f7fdaca4667f57987670f93800d14cf66c3cbf43845e0ac94bef6a
+```
+
+This value is required for signing and validating JWT tokens. For testing purposes, you can use the example above.
+
 ## How to Run
 
 1. Build the Docker containers:

@@ -9,6 +9,7 @@ import org.springframework.stereotype.Component;
 import org.springframework.util.StringUtils;
 import org.springframework.web.filter.OncePerRequestFilter;
 
+import com.credentialmanager.credential_manager.exception.InvalidCredentialException;
 import com.credentialmanager.credential_manager.services.JwtService;
 
 import jakarta.servlet.FilterChain;
@@ -36,6 +37,8 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
 
             SecurityContextHolder.getContext()
                     .setAuthentication(authentication);
+        } else {
+            throw new InvalidCredentialException("Invalid token or expired");
         }
 
         filterChain.doFilter(request, response);

@@ -8,6 +8,8 @@ import java.util.Map;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
 
+import com.credentialmanager.credential_manager.exception.InvalidCredentialException;
+
 import io.jsonwebtoken.Claims;
 import io.jsonwebtoken.Jwts;
 import io.jsonwebtoken.io.Decoders;
@@ -74,7 +76,11 @@ public class JwtService {
     }
 
     public String getEmailFromToken(String token) {
-        return getClaims(token).getSubject();
+        try {
+            return getClaims(token).getSubject();
+        } catch (Exception e) {
+            throw new InvalidCredentialException("Invalid token or expired");
+        }
     }
 
     public Claims getClaims(String token) {

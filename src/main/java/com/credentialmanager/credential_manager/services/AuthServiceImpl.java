@@ -4,6 +4,7 @@ import org.springframework.stereotype.Service;
 
 import com.credentialmanager.credential_manager.dto.request.LoginResponseDTO;
 import com.credentialmanager.credential_manager.dto.response.RegisterResponseDTO;
+import com.credentialmanager.credential_manager.exception.BusinessException;
 import com.credentialmanager.credential_manager.models.User;
 
 import lombok.RequiredArgsConstructor;
@@ -20,7 +21,7 @@ public class AuthServiceImpl implements AuthService {
         User user = userService.authenticateUser(email, password);
 
         if (user == null) {
-            throw new IllegalAccessError();
+            throw new BusinessException("User not found");
         }
 
         String token = jwtService.createToken(user.getEmail(), user.getId());

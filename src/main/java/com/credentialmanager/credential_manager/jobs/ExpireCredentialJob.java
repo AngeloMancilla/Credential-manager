@@ -10,6 +10,7 @@ import com.credentialmanager.credential_manager.repository.CredentialRepository;
 
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
+import net.javacrumbs.shedlock.spring.annotation.SchedulerLock;
 
 @Component
 @RequiredArgsConstructor
@@ -18,7 +19,8 @@ public class ExpireCredentialJob {
 
     private final CredentialRepository credentialRepository;
 
-    @Scheduled(cron = "0 0 2 * * ?")
+    @Scheduled(cron = "0 0 2 * * ?", zone = "UTC")
+    @SchedulerLock(name = "expireCredentialsJob", lockAtLeastFor = "PT5M", lockAtMostFor = "PT14M")
     @Transactional
     public void run() {
         LocalDate today = LocalDate.now();

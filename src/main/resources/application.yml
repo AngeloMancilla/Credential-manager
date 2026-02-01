@@ -22,6 +22,6 @@ spring:
       - classpath:db/migration
 
 jwt:
-  secret: 351aaec7b3f7fdaca4667f57987670f93800d14cf66c3cbf43845e0ac94bef6a
+  secret: ${JWT_SECRET}
   expiration: 900000 # 15 min
   refresh-expiration: 604800000 # 7 days
